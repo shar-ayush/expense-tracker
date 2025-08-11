@@ -1,24 +1,29 @@
-import logo from './logo.svg';
+import React from 'react';
+import { ExpenseProvider } from './context/ExpenseContext';
+import Header from './components/Header';
+import Summary from './components/Summary';
+import Chart from './components/Chart';
+import AddTransactionForm from './components/AddTransactionForm';
+import TransactionList from './components/TransactionList';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ExpenseProvider>
+      <div className="App">
+        <Header />
+        <div className="main-content">
+          <div className="top-section">
+            <Summary />
+            <Chart />
+          </div>
+          <div className="bottom-section">
+            <AddTransactionForm />
+            <TransactionList />
+          </div>
+        </div>
+      </div>
+    </ExpenseProvider>
   );
 }
 
